@@ -1,0 +1,206 @@
+{
+	"info": {
+		"_postman_id": "8f421677-1bf1-4353-b64b-6539219ca22e",
+		"name": "findit",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44183088",
+		"_collection_link": "https://manasaj-4782269.postman.co/workspace/Manasa-J's-Workspace~c81f4c9d-2e33-48f4-8c2d-115a48758965/collection/44183088-8f421677-1bf1-4353-b64b-6539219ca22e?action=share&source=collection_link&creator=44183088"
+	},
+	"item": [
+		{
+			"name": "signin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// =========================================================\r",
+							"// 1. Check HTTP Status Code for SUCCESS\r",
+							"// =========================================================\r",
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// =========================================================\r",
+							"// 2. Validate Response Body Structure and Content\r",
+							"// =========================================================\r",
+							"// Check if the response is valid JSON\r",
+							"pm.test(\"Response is valid JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Try to parse the JSON body\r",
+							"let responseData;\r",
+							"try {\r",
+							"    responseData = pm.response.json();\r",
+							"} catch (e) {\r",
+							"    console.error(\"Failed to parse JSON response:\", e);\r",
+							"    // If parsing fails, the next tests will be skipped/fail\r",
+							"}\r",
+							"\r",
+							"// Check for a 'token' or 'userId' (or whatever key indicates a successful sign-in)\r",
+							"// NOTE: Your Java code doesn't show what the Lambda returns, but we assume a successful response includes a key like 'token' or 'success'.\r",
+							"if (responseData) {\r",
+							"    pm.test(\"Response contains a success indicator (e.g., 'token' or 'message')\", function () {\r",
+							"        // Replace 'token' with the actual key your successful Lambda response returns\r",
+							"        pm.expect(responseData).to.have.property('token').that.is.a('string');\r",
+							"        // OR: pm.expect(responseData).to.have.property('message').that.equals('Authentication successful');\r",
+							"    });\r",
+							"\r",
+							"    // Optional: Store the token for subsequent requests (e.g., /productdetail)\r",
+							"    // if (responseData.token) {\r",
+							"    //     pm.environment.set(\"authToken\", responseData.token);\r",
+							"    //     console.log(\"Auth Token stored: \" + responseData.token);\r",
+							"    // }\r",
+							"}\r",
+							"\r",
+							"\r",
+							"// =========================================================\r",
+							"// 3. Test for Negative Scenario (e.g., Invalid Password)\r",
+							"// You would put this in a separate request to test failure!\r",
+							"// =========================================================\r",
+							"/*\r",
+							"// You would duplicate the request, change the password to 'wrongpassword', and use this test:\r",
+							"pm.test(\"Status code is 401 Unauthorized for bad credentials\", function () {\r",
+							"    pm.response.to.have.status(401);\r",
+							"});\r",
+							"\r",
+							"if (responseData) {\r",
+							"    pm.test(\"Failure response contains an error message\", function () {\r",
+							"        // Checks the failure message structure\r",
+							"        pm.expect(responseData).to.have.property('message').that.is.a('string');\r",
+							"    });\r",
+							"}\r",
+							"*/"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"manasagowdamca2002@gmail.com\",\r\n  \"password\": \"Manasa@1234\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{Findit}}/signin",
+					"host": [
+						"{{Findit}}"
+					],
+					"path": [
+						"signin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "signup",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// =========================================================\r",
+							"// 1. Check HTTP Status Code for SUCCESS\r",
+							"// =========================================================\r",
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// =========================================================\r",
+							"// 2. Validate Response Body Structure and Content\r",
+							"// =========================================================\r",
+							"// Check if the response is valid JSON\r",
+							"pm.test(\"Response is valid JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// Try to parse the JSON body\r",
+							"let responseData;\r",
+							"try {\r",
+							"    responseData = pm.response.json();\r",
+							"} catch (e) {\r",
+							"    console.error(\"Failed to parse JSON response:\", e);\r",
+							"    // If parsing fails, the next tests will be skipped/fail\r",
+							"}\r",
+							"\r",
+							"// Check for a 'token' or 'userId' (or whatever key indicates a successful sign-in)\r",
+							"// NOTE: Your Java code doesn't show what the Lambda returns, but we assume a successful response includes a key like 'token' or 'success'.\r",
+							"if (responseData) {\r",
+							"    pm.test(\"Response contains a success indicator (e.g., 'token' or 'message')\", function () {\r",
+							"        // Replace 'token' with the actual key your successful Lambda response returns\r",
+							"        pm.expect(responseData).to.have.property('token').that.is.a('string');\r",
+							"        // OR: pm.expect(responseData).to.have.property('message').that.equals('Authentication successful');\r",
+							"    });\r",
+							"\r",
+							"    // Optional: Store the token for subsequent requests (e.g., /productdetail)\r",
+							"    // if (responseData.token) {\r",
+							"    //     pm.environment.set(\"authToken\", responseData.token);\r",
+							"    //     console.log(\"Auth Token stored: \" + responseData.token);\r",
+							"    // }\r",
+							"}\r",
+							"\r",
+							"\r",
+							"// =========================================================\r",
+							"// 3. Test for Negative Scenario (e.g., Invalid Password)\r",
+							"// You would put this in a separate request to test failure!\r",
+							"// =========================================================\r",
+							"/*\r",
+							"// You would duplicate the request, change the password to 'wrongpassword', and use this test:\r",
+							"pm.test(\"Status code is 401 Unauthorized for bad credentials\", function () {\r",
+							"    pm.response.to.have.status(401);\r",
+							"});\r",
+							"\r",
+							"if (responseData) {\r",
+							"    pm.test(\"Failure response contains an error message\", function () {\r",
+							"        // Checks the failure message structure\r",
+							"        pm.expect(responseData).to.have.property('message').that.is.a('string');\r",
+							"    });\r",
+							"}\r",
+							"*/"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"efgh\",\r\n  \"lastName\": \"gh\",\r\n  \"email\": \"efgh1980@gmail.com\",\r\n  \"phone\": \"+919854123658\",\r\n  \"password\": \"Efgh@1234\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{Findit}}/signup",
+					"host": [
+						"{{Findit}}"
+					],
+					"path": [
+						"signup"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
